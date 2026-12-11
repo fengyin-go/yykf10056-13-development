@@ -5,10 +5,12 @@
 """
 from __future__ import annotations
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.errors import ServiceError
 from app.routers import ROUTERS
 from app.store import store
 
@@ -22,6 +24,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.exception_handler(ServiceError)
+async def service_error_handler(request: Request, exc: ServiceError) -> JSONResponse:
+    """领域规则拒绝：统一契约 {ok:false, code, message}，状态码由领域服务指定。"""
+    return JSONResponse(
+        status_code=exc.status_code,
+        content={"ok": False, "code": exc.code, "message": exc.message},
+    )
+
+
 @app.get("/api/health")
 def health() -> dict[str, object]:
     """健康检查：确认服务已经监听、示例数据已经就绪。"""
@@ -34,7 +46,7 @@ def overview() -> dict[str, object]:
     return store.overview()
 
 
-# 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
-# 否则固定路径会被动态路径抢先匹配。
+# 业务链路路由（/api/business/...，路径更具体）先注册；
+# 资源路由含 /api/{module}，必须放在其后注册，否则固定/两段业务路径会被动态路径抢先匹配。
 for module in ROUTERS:
     app.include_router(module.router)

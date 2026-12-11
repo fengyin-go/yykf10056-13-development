@@ -1,6 +1,5 @@
-"""业务路由汇总：所有模块共用一套资源路由，由领域服务完成分派。"""
-from __future__ import annotations
-
+"""业务路由汇总：更具体的 /api/business 链路必须先于 /api/{module} 动态资源路由注册，
+否则 /api/business/progress-dashboard 这类两段路径会被资源路由的 {entry_id} 抢先匹配。"""
 from app.routers import business, resource
 
-ROUTERS = [resource, business]
+ROUTERS = [business, resource]

@@ -9,7 +9,7 @@ class FieldService(BaseModuleService):
     ENTITY = "田块"
     OPERATION_TERM = "登记田块"
     ACTION_HOLD = None
-    LIST_FIELDS = ["田块编号", "面积亩", "土壤类型", "承包农户", "登记编号", "负责人", "生效版本", "备注说明"]
+    LIST_FIELDS = ["田块编号", "田块名称", "面积亩", "土壤类型", "作物类型", "当前阶段", "承包农户", "登记编号", "负责人", "生效版本", "备注说明"]
     REQUIRED_FIELDS = ["田块编号", "面积亩", "土壤类型"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"登记田块": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}

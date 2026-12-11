@@ -251,3 +251,147 @@ h2 {
     max-height: 90dvh;
   }
 }
+
+/* ===== 可播农时视图 / 播种受领联 ===== */
+.sow-panel,
+.claim-sowing-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 14px 0 18px;
+}
+.sow-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.sow-title { margin: 0; font-size: 19px; color: #163e32; }
+.sow-subtitle { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; max-width: 920px; }
+.sow-stats { margin: 14px 0; }
+.sow-stats .stat-card { border-top-width: 3px; padding: 12px 14px; }
+.claimable-num { color: #15803d; }
+.occupied-num { color: #b45309; }
+.sown-num { color: #1d4ed8; }
+.excluded-num { color: #b42318; }
+.sow-banner {
+  margin: 10px 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+.sow-banner.ok { background: #ecfdf3; border-color: #abefc6; color: #067647; }
+.sow-banner.error { background: #fef3f2; border-color: #fecdca; color: #b42318; }
+
+.slip-lookup {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f6f9f7;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.slip-lookup-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); flex: 1 1 280px; }
+.slip-lookup-field input { font: inherit; padding: 8px 10px; border: 1px solid #9eafa4; border-radius: 6px; }
+.slip-quick { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.slip-quick-link { font-size: 12px; white-space: nowrap; }
+.panel-hint, .muted { color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+.tag-green { background: #ecfdf3; color: #067647; border-color: #abefc6; }
+.tag-amber { background: #fffaeb; color: #b54708; border-color: #fedf89; }
+.tag-red { background: #fef3f2; color: #b42318; border-color: #fecdca; }
+.tag-gray { background: #f2f4f7; color: #475467; border-color: #d0d5dd; }
+.version-tag { background: #e6ede7; color: #344e40; border-color: #cfdbd5; font-family: "IBM Plex Mono", monospace; }
+.removed-tag { margin: 0 4px; text-decoration: line-through; }
+.status-tag { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+.disposition-badge { font-weight: 700; font-size: 13px; padding: 3px 12px; }
+
+.slip-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 12px 0;
+  background: linear-gradient(180deg, #fbfdfc 0%, #fff 40%);
+  box-shadow: 0 6px 20px rgb(23 60 50 / 6%);
+}
+.slip-card-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap; }
+.slip-card-head h4 { margin: 0; font-size: 17px; color: #163e32; }
+.slip-no-text { font-family: "IBM Plex Mono", monospace; color: #175849; }
+.slip-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+.slip-badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.disposition-message { margin: 12px 0; padding: 9px 12px; background: #f6f9f7; border-left: 3px solid #708c70; border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.7; }
+.slip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px 18px; margin: 0 0 12px; }
+.slip-grid dt { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.slip-grid dd { margin: 0; font-size: 13.5px; }
+.slip-form { border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 6px; }
+.slip-form h5, .out-window h5, .window-impact h4, .excluded-box h4 { margin: 0 0 10px; font-size: 14px; color: #163e32; }
+.form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+.form-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+.slip-action-result { margin: 10px 0 0; font-size: 13px; line-height: 1.7; padding: 8px 12px; border-radius: 8px; }
+.slip-action-result.ok-text { background: #ecfdf3; }
+.slip-action-result.error-text { background: #fef3f2; }
+.idem-flag { font-weight: 700; }
+.ok-text { color: #067647; font-size: 13px; }
+.btn.small { min-height: auto; padding: 5px 12px; font-size: 12.5px; }
+
+.window-impact { margin: 16px 0; }
+.impact-msg { color: var(--muted); font-size: 12px; min-width: 260px; }
+
+.board-groups { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.board-group { border: 1px solid var(--border); border-radius: 12px; background: #fff; padding: 14px 16px; }
+.board-group-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.board-group-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.board-group-title h4 { margin: 0; font-size: 16px; color: #163e32; }
+.season-no { font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--muted); }
+.season-window { font-size: 12.5px; color: #344e40; background: #e6ede7; border-radius: 6px; padding: 3px 9px; }
+.removed-note { font-size: 12.5px; color: #b42318; margin: 4px 0 10px; }
+.board-table td { vertical-align: top; min-width: 9.5em; }
+.board-table .slot-tag { display: block; width: fit-content; }
+.field-name { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; margin-top: 2px; }
+.slot-tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 12px; line-height: 1.7; white-space: nowrap; }
+.slot-claimable { background: #ecfdf3; color: #067647; border: 1px solid #abefc6; }
+.slot-occupied { background: #fffaeb; color: #b54708; border: 1px solid #fedf89; }
+.slot-sown { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+.slot-other { background: #f2f4f7; color: #475467; border: 1px solid #d0d5dd; }
+.slot-meta { margin-top: 4px; font-size: 11.5px; color: var(--muted); display: flex; flex-direction: column; gap: 1px; }
+.slot-no { font-size: 11.5px; text-align: left; }
+.quick-claim { margin-top: 4px; font-size: 12.5px; font-weight: 700; }
+.out-window { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+.out-window ul { margin: 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.out-window li { font-size: 12.5px; line-height: 1.7; color: #344054; }
+.out-window-msg { color: var(--muted); margin-left: 6px; }
+.excluded-box { margin-top: 18px; border: 1px solid #fecdca; background: #fff; border-radius: 12px; padding: 14px 16px; }
+.excluded-box h4 { color: #b42318; }
+
+.sow-modal { width: min(640px, 100%); }
+.modal-hint { font-size: 12.5px; color: var(--muted); line-height: 1.7; margin: 0 0 12px; }
+.window-current { font-size: 13px; background: #f6f9f7; border-radius: 8px; padding: 8px 10px; margin: 0 0 12px; }
+.modal-actions { justify-content: flex-end; margin-top: 8px; }
+.claim-error { margin: 6px 0; }
+.claim-detail-modal { width: min(860px, 100%); }
+.modal-detail-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.module-link { font-weight: 600; text-decoration: none; }
+.module-link:hover { text-decoration: underline; }
+.actual-cell { font-size: 12.5px; line-height: 1.7; min-width: 15em; }
+
+@media (max-width: 720px) {
+  .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+  .sow-panel, .claim-sowing-panel, .board-group, .excluded-box { padding: 12px; }
+  .slip-lookup-field { flex-basis: 100%; }
+}

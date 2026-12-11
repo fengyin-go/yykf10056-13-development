@@ -9,7 +9,7 @@ class HarvestService(BaseModuleService):
     ENTITY = "收获安排"
     OPERATION_TERM = "确认收获"
     ACTION_HOLD = None
-    LIST_FIELDS = ["收获日期", "预计产量", "收割方式", "运输车辆", "登记编号", "负责人", "生效版本", "备注说明"]
+    LIST_FIELDS = ["收获日期", "田块编号", "预计产量", "收割方式", "运输车辆", "登记编号", "负责人", "生效版本", "备注说明"]
     REQUIRED_FIELDS = ["收获日期", "预计产量", "收割方式"]
     STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
     ACTION_RULES = {"确认收获": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}

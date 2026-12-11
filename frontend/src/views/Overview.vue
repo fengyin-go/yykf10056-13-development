@@ -20,7 +20,11 @@
       </thead>
       <tbody>
         <tr v-for="row in moduleRows" :key="row.name">
-          <td>{{ row.name }}</td>
+          <td>
+            <RouterLink class="link module-link" :to="`/${row.name}`" data-testid="overview-module-link">
+              {{ moduleLabel(row.name) }}
+            </RouterLink>
+          </td>
           <td>{{ row.created }}</td>
           <td>{{ row.pending }}</td>
           <td>{{ row.abnormal }}</td>
@@ -34,6 +38,7 @@
 import { onMounted, ref } from 'vue'
 
 import { fetchJson } from '@/api/client'
+import { MODULE_BY_KEY } from '@/data/modules'
 
 type Overview = {
   cards: { label: string; value: number }[]
@@ -54,6 +59,9 @@ async function reload() {
   } catch {
     state.value = 'error'
   }
+}
+function moduleLabel(key: string): string {
+  return MODULE_BY_KEY.get(key)?.name ?? key
 }
 onMounted(reload)
 </script>

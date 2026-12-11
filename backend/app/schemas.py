@@ -29,3 +29,7 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 受领联实播、窗期调整等带办理数据的动作通过 values 传参；
+    # 老模块不传时为空字典，基类行为保持不变。
+    values: dict[str, Any] = Field(default_factory=dict)
+    idempotency_key: str | None = None

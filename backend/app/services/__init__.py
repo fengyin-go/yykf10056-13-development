@@ -8,6 +8,7 @@ from app.services.machine import MachineService
 from app.services.task import TaskService
 from app.services.tillage import TillageService
 from app.services.seed import SeedService
+from app.services.seedclaim import SeedClaimService
 from app.services.irrigate import IrrigateService
 from app.services.fertilize import FertilizeService
 from app.services.pesticide import PesticideService
@@ -23,6 +24,8 @@ from app.services.seasonplan import SeasonplanService
 from app.services.cropyield import CropyieldService
 from app.services.soil import SoilService
 
+_seed_claim_service = SeedClaimService()
+
 SERVICES: dict[str, BaseModuleService] = {
     "field": FieldService(),
     "season": SeasonService(),
@@ -30,6 +33,12 @@ SERVICES: dict[str, BaseModuleService] = {
     "task": TaskService(),
     "tillage": TillageService(),
     "seed": SeedService(),
+    # 播种受领联主模块；以下别名指向同一领域服务与同一份持久化记录，
+    # 便于按不同接口习惯（claim/sowclaim）访问同一套受领联。
+    "seedclaim": _seed_claim_service,
+    "claim": _seed_claim_service,
+    "sowclaim": _seed_claim_service,
+    "seed-claim": _seed_claim_service,
     "irrigate": IrrigateService(),
     "fertilize": FertilizeService(),
     "pesticide": PesticideService(),

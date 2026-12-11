@@ -15,6 +15,12 @@
       </div>
     </header>
 
+    <!-- 农时编排页：可播农时视图（按作物阶段×田块呈现可领日期、缩短窗期、出具受领联、原联处置） -->
+    <SowBoardPanel v-if="meta.key === 'season'" data-testid="season-sow-board" />
+
+    <!-- 播种记录页：凭播种受领联确认实际下种（幂等） -->
+    <ClaimSowingPanel v-if="meta.key === 'seed'" data-testid="seed-claim-panel" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -75,7 +81,7 @@
         <h3>登记{{ meta.entity }}</h3>
         <label v-for="field in meta.fields" :key="field" class="create-field">
           <span>{{ field }}</span>
-          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="meta.fields.slice(0, 3).includes(field)" />
+          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="isRequiredField(field)" />
         </label>
         <div class="page-actions">
           <button class="btn" type="button" @click="showCreate = false">取消</button>
@@ -118,9 +124,15 @@ import {
   CROSS_MODULE_MAP,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import SowBoardPanel from '@/components/SowBoardPanel.vue'
+import ClaimSowingPanel from '@/components/ClaimSowingPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
+
+function isRequiredField(field: string): boolean {
+  return meta.requiredFields ? meta.requiredFields.includes(field) : meta.fields.slice(0, 3).includes(field)
+}
 const rows = ref<EntryRow[]>([])
 const total = ref(0)
 const errorMessage = ref('')
